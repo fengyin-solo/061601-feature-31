@@ -239,23 +239,13 @@ function sendGift() {
 }
 
 .gift-status.status-liked {
-  background: #dcfce7;
-  color: #166534;
-}
-
-[data-theme='dark'] .gift-status.status-liked {
-  background: #14532d;
-  color: #86efac;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .gift-status.status-disliked {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-[data-theme='dark'] .gift-status.status-disliked {
-  background: #7f1d1d;
-  color: #fca5a5;
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 
 .modal-footer {

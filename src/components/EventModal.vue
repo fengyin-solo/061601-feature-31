@@ -184,22 +184,12 @@ function formatEffect(effect: any): string {
 }
 
 .effect-tag.positive {
-  background: #dcfce7;
-  color: #166534;
-}
-
-[data-theme='dark'] .effect-tag.positive {
-  background: #14532d;
-  color: #86efac;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .effect-tag.negative {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-[data-theme='dark'] .effect-tag.negative {
-  background: #7f1d1d;
-  color: #fca5a5;
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 </style>

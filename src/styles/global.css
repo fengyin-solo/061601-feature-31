@@ -15,6 +15,14 @@
   --warning-color: #eab308;
   --error-color: #ef4444;
   --info-color: #3b82f6;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -34,7 +42,15 @@
   --accent-light: #831843;
   --border-color: #be185d;
   --border-light: #831843;
-  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --success-bg: #14532d;
+  --success-text: #86efac;
+  --warning-bg: #78350f;
+  --warning-text: #fcd34d;
+  --error-bg: #7f1d1d;
+  --error-text: #fca5a5;
+  --info-bg: #1e3a5f;
+  --info-text: #93c5fd;
 }
 
 * {
@@ -132,12 +148,16 @@ button:disabled {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+}
+
+[data-theme='dark'] .modal-overlay {
+  background: rgba(0, 0, 0, 0.75);
 }
 
 .modal-content {
@@ -178,7 +198,17 @@ button:disabled {
   font-weight: 500;
 }
 
-.badge-common { background: #e2e8f0; color: #475569; }
+.badge-common { background: var(--info-bg); color: var(--info-text); }
 .badge-rare { background: #dbeafe; color: #1d4ed8; }
 .badge-epic { background: #f3e8ff; color: #7c3aed; }
-.badge-legendary { background: #fef3c7; color: #d97706; }
+.badge-legendary { background: var(--warning-bg); color: var(--warning-text); }
+
+[data-theme='dark'] .badge-rare {
+  background: #1e3a8a;
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .badge-epic {
+  background: #581c87;
+  color: #d8b4fe;
+}

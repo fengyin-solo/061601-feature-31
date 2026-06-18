@@ -131,7 +131,7 @@ const gameStore = useGameStore()
 }
 
 .toolbar-btn.reset:hover {
-  background: #fee2e2;
+  background: var(--error-bg);
 }
 
 @media (max-width: 768px) {

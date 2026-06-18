@@ -187,6 +187,7 @@ function getCharacterAvatar(characterId: string): string {
 
 .tab-btn:hover {
   background: var(--accent-light);
+  color: var(--text-primary);
 }
 
 .tab-btn.active {

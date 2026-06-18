@@ -172,11 +172,17 @@ function createNewSave() {
   font-weight: 500;
   background: transparent;
   color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--accent-light);
+  color: var(--text-primary);
 }
 
 .tab-btn.active {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: var(--accent-primary);
+  color: white;
   box-shadow: 0 2px 8px var(--shadow-color);
 }
 
@@ -211,7 +217,7 @@ function createNewSave() {
 .toggle-slider {
   position: absolute;
   inset: 0;
-  background: #cbd5e1;
+  background: var(--text-muted);
   border-radius: 9999px;
   transition: 0.3s;
 }
@@ -301,15 +307,16 @@ function createNewSave() {
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background: #fee2e2;
+  background: var(--error-bg);
   font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s;
 }
 
 .delete-btn:hover {
-  background: #fecaca;
+  opacity: 0.85;
 }
 
 .empty-saves {

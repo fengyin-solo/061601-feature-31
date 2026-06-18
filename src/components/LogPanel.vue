@@ -119,7 +119,13 @@ watch(() => gameStore.logs.length, async () => {
 }
 
 .log-action {
-  border-left-color: #3b82f6;
+  border-left-color: var(--info-color);
+  background: var(--info-bg);
+}
+
+.log-action .log-time,
+.log-action .log-message {
+  color: var(--info-text);
 }
 
 .log-event {
@@ -131,9 +137,14 @@ watch(() => gameStore.logs.length, async () => {
   background: #3b0764;
 }
 
+[data-theme='dark'] .log-event .log-time,
+[data-theme='dark'] .log-event .log-message {
+  color: #e9d5ff;
+}
+
 .log-system {
   border-left-color: #6b7280;
-  background: #f9fafb;
+  background: var(--bg-secondary);
 }
 
 [data-theme='dark'] .log-system {
@@ -142,7 +153,12 @@ watch(() => gameStore.logs.length, async () => {
 
 .log-story {
   border-left-color: #f59e0b;
-  background: #fffbeb;
+  background: var(--warning-bg);
+}
+
+.log-story .log-time,
+.log-story .log-message {
+  color: var(--warning-text);
 }
 
 [data-theme='dark'] .log-story {

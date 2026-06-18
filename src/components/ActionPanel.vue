@@ -114,18 +114,19 @@ function doWork() {
 .action-btn:hover:not(:disabled) {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px var(--shadow-color);
+  background: var(--accent-light);
 }
 
 .action-btn.chat:hover:not(:disabled) {
-  background: #dbeafe;
+  background: var(--info-bg);
 }
 
 .action-btn.gift:hover:not(:disabled) {
-  background: #fce7f3;
+  background: var(--accent-light);
 }
 
 .action-btn.work:hover:not(:disabled) {
-  background: #dcfce7;
+  background: var(--success-bg);
 }
 
 .action-icon {
@@ -154,15 +155,15 @@ function doWork() {
 .hint {
   margin-top: 12px;
   padding: 10px 14px;
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
   border-radius: var(--radius-sm);
   font-size: 13px;
 }
 
 .hint.warning {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 
 @media (max-width: 600px) {

@@ -105,16 +105,11 @@ function getStepSummary(snapshot: any): string {
 
 .history-hint {
   padding: 10px 14px;
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--info-bg);
+  color: var(--info-text);
   border-radius: var(--radius-sm);
   font-size: 13px;
   margin-bottom: 16px;
-}
-
-[data-theme='dark'] .history-hint {
-  background: #1e3a5f;
-  color: #93c5fd;
 }
 
 .history-list {
