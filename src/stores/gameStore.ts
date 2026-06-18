@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { TimeOfDay, ActionType, GameEventConfig, EventChoice } from '../types/game'
 import gameConfig from '../config/gameConfig'
 import {
@@ -13,6 +13,32 @@ import {
   getNextTimeSlot,
   getMoodLabel
 } from '../utils/gameUtils'
+
+const THEME_STORAGE_KEY = 'love_story_theme'
+
+function loadThemePreference(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY)
+    if (saved !== null) {
+      return saved === 'dark'
+    }
+  } catch (e) {
+    console.error('Failed to load theme from localStorage:', e)
+  }
+  return false
+}
+
+function saveThemePreference(isDark: boolean) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light')
+  } catch (e) {
+    console.error('Failed to save theme to localStorage:', e)
+  }
+}
+
+function applyThemeToDOM(isDark: boolean) {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+}
 
 export interface CharacterState {
   id: string
@@ -51,7 +77,7 @@ export const useGameStore = defineStore('game', () => {
   const selectedCharacterId = ref<string | null>(null)
   const currentEvent = ref<GameEventConfig | null>(null)
   const showEventModal = ref(false)
-  const darkMode = ref(false)
+  const darkMode = ref(loadThemePreference())
 
   const characters = ref<CharacterState[]>(
     gameConfig.characters.map(c => ({
@@ -68,6 +94,11 @@ export const useGameStore = defineStore('game', () => {
   const logs = ref<LogEntry[]>([])
   const history = ref<HistorySnapshot[]>([])
   let logIdCounter = 0
+
+  watch(darkMode, (newVal) => {
+    saveThemePreference(newVal)
+    applyThemeToDOM(newVal)
+  }, { immediate: true })
 
   const unlockedCharacters = computed(() =>
     characters.value.filter(c => c.unlocked)
@@ -123,6 +154,7 @@ export const useGameStore = defineStore('game', () => {
     collectedCards.value = [...snapshot.collectedCards]
     logs.value = JSON.parse(JSON.stringify(snapshot.logs))
     history.value = history.value.slice(0, stepIndex)
+    syncTheme()
     addLog('system', `回退到第 ${snapshot.day} 天 ${getTimeLabel(snapshot.timeSlot)}`)
   }
 
@@ -418,6 +450,11 @@ export const useGameStore = defineStore('game', () => {
     darkMode.value = !darkMode.value
   }
 
+  function syncTheme() {
+    saveThemePreference(darkMode.value)
+    applyThemeToDOM(darkMode.value)
+  }
+
   function resetGame() {
     day.value = 1
     timeSlot.value = 'morning'
@@ -480,6 +517,7 @@ export const useGameStore = defineStore('game', () => {
     selectCharacter,
     handleEventChoice,
     toggleDarkMode,
+    syncTheme,
     resetGame,
     initGame,
     checkAndTriggerEvent

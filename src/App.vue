@@ -20,19 +20,11 @@ const showCards = ref(false)
 const showHistory = ref(false)
 const showGiftModal = ref(false)
 
-const theme = computed(() => gameStore.darkMode ? 'dark' : 'light')
-
 watch(() => gameStore.day, () => {
   saveStore.autoSave()
 })
 
-watch(theme, (newTheme) => {
-  document.documentElement.setAttribute('data-theme', newTheme)
-})
-
 onMounted(() => {
-  document.documentElement.setAttribute('data-theme', theme.value)
-  
   const hasSave = saveStore.hasAutoSave()
   if (hasSave) {
     if (confirm('检测到自动存档，是否继续游戏？')) {

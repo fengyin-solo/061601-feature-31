@@ -57,8 +57,7 @@ export const useSaveStore = defineStore('save', () => {
       triggeredEvents: gameStore.triggeredEvents,
       collectedCards: gameStore.collectedCards,
       logs: gameStore.logs,
-      history: gameStore.history,
-      darkMode: gameStore.darkMode
+      history: gameStore.history
     }
     return JSON.stringify(state)
   }
@@ -77,7 +76,6 @@ export const useSaveStore = defineStore('save', () => {
       gameStore.collectedCards = state.collectedCards
       gameStore.logs = state.logs
       gameStore.history = state.history
-      gameStore.darkMode = state.darkMode
       return true
     } catch (e) {
       console.error('Failed to deserialize game state:', e)
@@ -115,6 +113,7 @@ export const useSaveStore = defineStore('save', () => {
 
     const success = deserializeGameState(slot.data)
     if (success) {
+      gameStore.syncTheme()
       gameStore.addLog('system', `📂 已加载存档 ${slotId}`)
       gameStore.checkAndTriggerEvent()
     }
@@ -145,7 +144,11 @@ export const useSaveStore = defineStore('save', () => {
       const data = localStorage.getItem(AUTOSAVE_KEY)
       if (!data) return false
       const save = JSON.parse(data)
-      return deserializeGameState(save.data)
+      const success = deserializeGameState(save.data)
+      if (success) {
+        gameStore.syncTheme()
+      }
+      return success
     } catch (e) {
       console.error('Failed to load autosave:', e)
       return false
